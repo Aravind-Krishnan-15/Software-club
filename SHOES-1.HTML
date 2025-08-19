@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store</title>
+    <style>
+        /* CSS (The Style) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background: #333;
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        nav h1 {
+            display: inline-block;
+            margin-right: 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: inline-block;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .shoe-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .shoe-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            width: 300px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .shoe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .shoe-card img {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .shoe-card h3 {
+            margin: 10px 0;
+        }
+
+        .price {
+            display: block;
+            font-size: 1.2rem;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            background: #333;
+            color: #fff;
+            margin-top: 2rem;
+        }
+
+        #detail-view img {
+            width: 300px;
+            border-radius: 8px;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>Shoe Store</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Product Gallery -->
+    <main id="products">
+        <h2>Our Collection</h2>
+        <div class="shoe-gallery">
+            <div class="shoe-card">
+                <img src="shoe.jpg" alt="Casual Sneaker">
+                <h3>Casual Sneaker</h3>
+                <p>A classic, comfortable sneaker perfect for everyday wear.</p>
+                <span class="price">$75.00</span>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="shoe-card">
+                <img src="running shoe.jpg" alt="Running Shoe">
+                <h3>Running Shoe</h3>
+                <p>Lightweight and responsive, designed for your best run yet.</p>
+                <span class="price">$120.00</span>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="shoe-card">
+                <img src="loafers.jpg" alt="Dress Loafer">
+                <h3>Dress Loafer</h3>
+                <p>Elegant and sleek, ideal for formal occasions.</p>
+                <span class="price">$95.00</span>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detail View Section -->
+    <section id="detail-view" style="display: none; padding: 2rem; text-align: center;">
+        <button onclick="goBack()" style="margin-bottom: 20px;">⬅ Back</button>
+        <h2 id="detail-title"></h2>
+        <div id="detail-gallery" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shoe Store. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addToCartButtons = document.querySelectorAll('.shoe-card button');
+            const shoeCards = document.querySelectorAll('.shoe-card');
+            const mainSection = document.querySelector('main');
+            const detailSection = document.getElementById('detail-view');
+            const detailTitle = document.getElementById('detail-title');
+            const detailGallery = document.getElementById('detail-gallery');
+
+            // Alert for "Add to Cart"
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    alert('Item added to your cart!');
+                });
+            });
+
+            // Image click to show details
+            shoeCards.forEach((card, index) => {
+                const img = card.querySelector('img');
+                img.addEventListener('click', () => {
+                    const titles = ['Casual Sneaker', 'Running Shoe', 'Dress Loafer'];
+                    const imageSets = [
+                        ['shoe.jpg', 'shoe2.jpg', 'shoe3.jpg'],
+                        ['running-shoe.jpg', 'running2.jpg', 'running3.jpg'],
+                        ['loafers.jpg', 'loafers2.jpg', 'loafers3.jpg']
+                    ];
+                    showDetailView(titles[index], imageSets[index]);
+                });
+            });
+
+            // Show detail view
+            function showDetailView(title, images) {
+                mainSection.style.display = 'none';
+                detailSection.style.display = 'block';
+                detailTitle.textContent = title;
+                detailGallery.innerHTML = '';
+
+                images.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = title;
+                    detailGallery.appendChild(img);
+                });
+            }
+
+            // Back to main gallery
+            window.goBack = function () {
+                detailSection.style.display = 'none';
+                mainSection.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>
